@@ -49,6 +49,16 @@ if [[ -n "$FILE" && -f "$FILE" ]]; then
     new_name="/tmp/$(basename "$FILE" | tr ' -' '__')"
     cp "$FILE" "$new_name"
     if result=$(nmcli connection import type wireguard file "$new_name" 2>&1); then
+        PROFILE_NAME=$(basename "$new_name" .conf)
+        nmcli connection modify "$PROFILE_NAME" \
+            ipv4.gateway "" \
+            ipv6.addresses "" \
+            ipv6.method disabled \
+            wireguard.fwmark 51820 \
+            ipv4.dns-priority -50
+
+        nmcli connection down "$PROFILE_NAME" 2>/dev/null
+        nmcli connection up "$PROFILE_NAME"
         printf -v POPUP_MSG "$M_IMPORTED" "$(basename "$FILE")"
         sleep 3 && kdialog --passivepopup "$POPUP_MSG" 5
     else
