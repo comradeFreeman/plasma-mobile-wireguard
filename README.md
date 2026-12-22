@@ -34,7 +34,10 @@ kpackagetool6 -t Plasma/Applet -i .
 
 ## 🌍 Translations
 
-This widget uses simple bash scripts for localization. It currently supports English, Russian, German, Spanish, French, Italian, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.
+This widget uses simple bash scripts for localization. It currently supports Arabic, English, Russian, German, Spanish, French, Italian, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.
+
+Dialogs use the first non-empty value of `LC_ALL`, `LC_MESSAGES` and `LANG`.
+The widget looks for a matching locale first (for example, `fr_CA.sh`), then the language (`fr.sh`), and finally falls back to English.
 
 **Want to add your language?**
 1. Fork the repository.

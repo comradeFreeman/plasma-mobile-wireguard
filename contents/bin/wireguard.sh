@@ -1,6 +1,9 @@
 #!/bin/bash
-FULL_LOCALE=$(locale | grep LANG= | cut -d= -f2 | cut -d_ -f1)
-SHORT_LOCALE=$(locale | grep LANG= | cut -d= -f2 | cut -d. -f1)
+# Capture the dialog language before setting the locale for command output.
+FULL_LOCALE=${LC_ALL:-${LC_MESSAGES:-${LANG:-C}}}
+FULL_LOCALE=${FULL_LOCALE%%[.@]*}
+[[ $FULL_LOCALE =~ ^[a-zA-Z0-9_]+$ ]] || FULL_LOCALE=en
+SHORT_LOCALE=${FULL_LOCALE%%_*}
 
 export LANG=C.UTF-8
 export LC_ALL=C.UTF-8
